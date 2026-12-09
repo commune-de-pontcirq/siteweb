@@ -42,7 +42,7 @@ export const associations: Association[] = [
   },
   {
     name: 'La maison du Garric Blanc',
-    desc: 'Sauvegarde et mise en valeur de la maison dite du Garric Blanc, située au 158, route de la Crouzette à Pontcirq 46150',
+    desc: 'Sauvegarde et mise en valeur de la maison dite du Garric Blanc, située au 158, route de la Crouzette à Pontcirq 46150, inscrite aux Monuments Historiques en septembre 2025.',
     contact: '',
   },
   {
