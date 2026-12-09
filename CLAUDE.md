@@ -83,7 +83,7 @@ Associations are listed in `src/data/associations.ts` and rendered on /vie-local
 
 ## CI / deployment
 
-- `.github/workflows/deploy.yml` builds and deploys on push to `master`, weekly, and on manual dispatch
+- `.github/workflows/deploy.yml` builds and deploys on push to `master`, weekly, and on manual dispatch (full-history checkout: `astro.config.mjs` takes the sitemap `<lastmod>` of event pages from the last commit touching their Markdown file or image, and skips it in shallow clones)
 - `.github/workflows/ci.yml` runs `npm ci` + `npm run build` on every PR to `master` (job `build`, meant to be a required status check). It uses `pull_request`, never `pull_request_target`, and only `contents: read`
 - Actions are pinned to full commit SHAs with a version comment; the runner is pinned to `ubuntu-24.04`; token permissions are per job. Keep it that way when editing or adding workflows, and reuse the same action SHAs across workflows.
 - Dependabot (`.github/dependabot.yml`) updates actions and npm weekly with a 7-day cooldown
