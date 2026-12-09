@@ -69,7 +69,7 @@ const jsonLd = getActualiteJsonLd(actualite, {
         src={image.src}
         srcset={image.srcSet.attribute}
         sizes={`(max-width: ${imageMaxWidthRem}rem) 100vw, ${imageMaxWidthRem}rem`}
-        alt=""
+        alt={actualite.imageAlt ?? actualite.title}
       />
     )}
     <div class="news-detail-meta">

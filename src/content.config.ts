@@ -25,6 +25,8 @@ const actualites = defineCollection({
         .string()
         .regex(/^[^/]+$/, 'Expected a file name in src/assets/actualites/, e.g. "contes-2026.jpg"')
         .optional(),
+      /** Text alternative of `image` on the event page; defaults to the title. Describe what the image shows. */
+      imageAlt: z.string().min(1).optional(),
       associations: z
         .array(
           z.object({

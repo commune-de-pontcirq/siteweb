@@ -6,6 +6,7 @@ lieu: "Maison du Garric Blanc"
 title: "Conférence sur la maison élémentaire du Garric Blanc"
 excerpt: "Pour les Journées européennes du patrimoine, Édouard Segalen, du CAUE du Lot, a présenté l'architecture de la maison du Garric Blanc et les enjeux de sa restauration."
 image: "journees-du-patrimoine-2026.jpg"
+imageAlt: "Visuel des Journées européennes du patrimoine 2026 : des promeneurs illustrés montent des escaliers entre des tours et des façades, 19–20 septembre 2026"
 associations:
   - name: "La maison du Garric Blanc"
     anchor: assoc-la-maison-du-garric-blanc
