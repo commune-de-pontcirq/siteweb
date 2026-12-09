@@ -33,15 +33,20 @@ export function formatActualiteTime(time: string): string {
   return minutes === '00' ? `${Number(hours)}h` : `${Number(hours)}h${minutes}`;
 }
 
-// Date label, optional time label and `datetime` attribute for an event's <time>.
-export function getActualiteWhen(actualite: Pick<Actualite, 'date' | 'endDate' | 'time'>): {
+// Date label, optional time label (`19h30`, or `17h – 17h30` with an end time) and `datetime` attribute
+// for an event's <time>.
+export function getActualiteWhen(actualite: Pick<Actualite, 'date' | 'endDate' | 'time' | 'endTime'>): {
   date: string;
   time?: string;
   datetime: string;
 } {
   return {
     date: formatActualiteDate(actualite),
-    time: actualite.time && formatActualiteTime(actualite.time),
+    time:
+      actualite.time &&
+      (actualite.endTime
+        ? `${formatActualiteTime(actualite.time)} – ${formatActualiteTime(actualite.endTime)}`
+        : formatActualiteTime(actualite.time)),
     datetime: actualite.time ? `${actualite.date}T${actualite.time}` : actualite.date,
   };
 }
@@ -94,23 +99,26 @@ export function getActualiteImage(actualite: Pick<Actualite, 'image'>): ImageMet
 }
 
 // UTC offset of Europe/Paris on a given day and time, e.g. `+01:00` in winter, `+02:00` in summer.
-function parisOffset(date: string, time = '12:00'): string {
+export function parisOffset(date: string, time = '12:00'): string {
   const offset = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Paris', timeZoneName: 'longOffset' })
     .formatToParts(new Date(`${date}T${time}:00Z`))
     .find((part) => part.type === 'timeZoneName')!.value;
   return offset === 'GMT' ? '+00:00' : offset.slice(3);
 }
 
-/**
- * schema.org `Event` for the event detail page (JSON-LD, used by search engines for event rich results).
- * `lieu` is « <place> » in Pontcirq, or « <place>, <town> » elsewhere.
- */
+/** Place name and town of an event: `lieu` is « <place> » in Pontcirq, or « <place>, <town> » elsewhere. */
+export function getActualitePlace(actualite: Pick<Actualite, 'lieu'>): { name?: string; locality: string } {
+  const [name, town] = actualite.lieu?.match(/^(.*), ([^,]+)$/)?.slice(1) ?? [actualite.lieu, undefined];
+  return { name, locality: town ?? 'Pontcirq' };
+}
+
+/** schema.org `Event` for the event detail page (JSON-LD, used by search engines for event rich results). */
 export function getActualiteJsonLd(
   actualite: Actualite,
   { url, imageUrl }: { url: URL; imageUrl?: URL },
 ): Record<string, unknown> {
-  const [placeName, town] = actualite.lieu?.match(/^(.*), ([^,]+)$/)?.slice(1) ?? [actualite.lieu, undefined];
-  const locality = town ?? 'Pontcirq';
+  const { name: placeName, locality } = getActualitePlace(actualite);
+  const endDay = actualite.endDate ?? actualite.date;
   return {
     '@context': 'https://schema.org',
     '@type': 'Event',
@@ -120,7 +128,9 @@ export function getActualiteJsonLd(
     startDate: actualite.time
       ? `${actualite.date}T${actualite.time}:00${parisOffset(actualite.date, actualite.time)}`
       : actualite.date,
-    ...(actualite.endDate && { endDate: actualite.endDate }),
+    ...(actualite.endTime
+      ? { endDate: `${endDay}T${actualite.endTime}:00${parisOffset(endDay, actualite.endTime)}` }
+      : actualite.endDate && { endDate: actualite.endDate }),
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: {

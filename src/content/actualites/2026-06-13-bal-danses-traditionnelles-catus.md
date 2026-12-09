@@ -2,6 +2,7 @@
 id: 13
 date: "2026-06-13"
 time: "21:00"
+endTime: "23:00"
 lieu: "Place de la halle, Catus"
 title: "Bal-atelier de danses traditionnelles à Catus"
 excerpt: "L'association Lo Garric propose un bal-atelier de danses traditionnelles, samedi 13 juin de 21h à 23h, place de la halle à Catus."

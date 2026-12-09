@@ -14,6 +14,7 @@ Site content is in French; code, comments, commit messages and PR descriptions a
 
 - `src/content/actualites/`: events/news, one Markdown file each; schema in `src/content.config.ts` (validated at build time)
 - `src/data/actualites.ts`: the logic around events (loading the collection, status, archives, highlights, date/time formatting, image lookup, schema.org `Event` and `BreadcrumbList` JSON-LD for the detail page), plus the build-time checks of unique ids, association anchors and images
+- `src/data/calendar.ts` and `src/pages/actualites/[id].ics.ts`: each event as an iCalendar file at `/actualites/<id>.ics`, linked from the « Ajouter à mon agenda » button of upcoming events (times converted to UTC; events without `time` are all-day; without `endTime` they last 1h30)
 - `src/data/alertes.ts`: notices shown in a banner at the top of the home page (`AlerteBanner`), e.g. exceptional town-hall closures. Give them `dates` (past ones are hidden, the notice disappears after the last one) or an `until` date, so they expire on their own at the weekly rebuild
 - `src/data/mairie.ts`: town-hall address, phone, emails and opening hours (/mairie, footer), plus the schema.org JSON-LD of /mairie (`GovernmentOffice`) and of the home page (`WebSite` and `GovernmentOrganization`, for the site name in search results); when the hours change, update both `label` and `opens`/`closes`
 - `src/data/associations.ts`: associations listed on /vie-locale (optional `logo`, imported from `src/assets/vie-locale/logo-<name>.*`, shown next to the name), `associationAnchor(name)` and `LIBRARY_ANCHOR`
@@ -43,6 +44,7 @@ Create a Markdown file in `src/content/actualites/` named `<date>-<slug>.md` (e.
 id: 16
 date: "2026-11-06"
 time: "19:30"
+endTime: "21:00"
 lieu: "Salle communale de Pontcirq"
 title: "Projection « Permaculture, la voie de l'autonomie »"
 excerpt: "Une phrase courte pour les cartes."
@@ -60,6 +62,7 @@ Deuxième paragraphe (une ligne vide entre les paragraphes).
 - `id`: next integer after the current highest id across all files; it is the URL (`/actualites/<id>/`), so never reuse or change one. The build fails on duplicate ids
 - `date` / `endDate`: quoted `"YYYY-MM-DD"` strings (unquoted, YAML turns them into dates and validation fails); `endDate` only for multi-day events and never before `date`
 - `time`: optional quoted start time `"HH:MM"` (24h), shown next to the date as `19h30` / `16h`; omit it for multi-day events with several times
+- `endTime`: optional quoted end time `"HH:MM"`, needs `time`; shown as `19h30 – 21h` and used by the calendar file. Set it whenever the poster or message gives an end time
 - `lieu`: optional place, e.g. `Salle communale de Pontcirq`, `Église Saint-Pierre-ès-Liens`, `Place de la halle, Catus`; shown under the date. Outside Pontcirq, end it with `, <town>`: the event's JSON-LD takes the town from there and defaults to Pontcirq otherwise. Keep stating time and place in the body too
 - `excerpt`: one sentence for cards; the body is rendered as Markdown, with a blank line between paragraphs. Smart quotes are disabled, so text renders exactly as typed
 - `image`: optional; put the file in `src/assets/actualites/` with a lowercase kebab-case name and set `image` to the file name only (e.g. `image: "mois-du-doc-2026.png"`); rename files the user drops in with spaces or capitals. Formats: jpg, jpeg, png, webp, avif. The build fails if the file is missing. No need to resize or compress it

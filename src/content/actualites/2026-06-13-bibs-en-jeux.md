@@ -2,6 +2,7 @@
 id: 11
 date: "2026-06-13"
 time: "16:30"
+endTime: "21:00"
 title: "Bibs en Jeux"
 excerpt: "La bibliothèque de Pontcirq organise une après-midi jeux de société et grands jeux en bois, gratuite et ouverte à tous."
 image: "bibs-en-jeux-2026.jpg"
