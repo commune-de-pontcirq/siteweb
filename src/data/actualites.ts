@@ -142,6 +142,20 @@ export function getActualiteJsonLd(
   };
 }
 
+/** schema.org `BreadcrumbList` for the event detail page: Accueil › Actualités › <title>. */
+export function getActualiteBreadcrumbJsonLd(actualite: Actualite, url: URL): Record<string, unknown> {
+  const items = [
+    { name: 'Accueil', item: new URL('/', url).href },
+    { name: 'Actualités', item: new URL('/actualites/', url).href },
+    { name: actualite.title, item: url.href },
+  ];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((entry, i) => ({ '@type': 'ListItem', position: i + 1, ...entry })),
+  };
+}
+
 export type ActualiteStatus = 'upcoming' | 'ongoing' | 'past';
 
 export const STATUS_LABELS: Record<ActualiteStatus, string> = {
