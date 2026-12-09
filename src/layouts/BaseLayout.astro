@@ -45,7 +45,9 @@ const imageUrl = new URL(ogImage.src, Astro.site);
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" href="/images/pontcirq-blason.png" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href="/images/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Actualités de Pontcirq" href="/rss.xml" />
     <title>{titleSuffix ? `${title} · Pontcirq` : title}</title>
     <script>
