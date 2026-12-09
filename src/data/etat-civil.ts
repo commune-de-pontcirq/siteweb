@@ -1,18 +1,19 @@
-// Birth and death announcements shown on /etat-civil, newest first.
+// Birth, marriage and death announcements shown on /etat-civil, newest first.
 // Only publish an announcement with the agreement of the person concerned or their family,
 // and remove it on request.
 //
 // Example:
 // { type: 'naissance', date: '2026-12-03', name: 'Léa Martin', text: 'Fille de Julie et Thomas Martin.' },
+// { type: 'mariage', date: '2026-12-05', name: 'Camille Roux et Paul Lefèvre' },
 // { type: 'deces', date: '2026-11-28', name: 'Jean Dupont', text: 'Décédé à l’âge de 87 ans.' },
 
-export type AnnonceType = 'naissance' | 'deces';
+export type AnnonceType = 'naissance' | 'mariage' | 'deces';
 
 export interface Annonce {
   type: AnnonceType;
-  /** Date of the birth or death, quoted "YYYY-MM-DD". */
+  /** Date of the birth, marriage or death, quoted "YYYY-MM-DD". */
   date: string;
-  /** Full name of the newborn or the deceased. */
+  /** Full name of the newborn or the deceased, or both spouses' names (« Camille Roux et Paul Lefèvre »). */
   name: string;
   /** Optional short text (parents, age, funeral details, condolences…). */
   text?: string;
@@ -22,6 +23,7 @@ export const annonces: Annonce[] = [];
 
 export const ANNONCE_LABELS: Record<AnnonceType, string> = {
   naissance: 'Naissance',
+  mariage: 'Mariage',
   deces: 'Décès',
 };
 
