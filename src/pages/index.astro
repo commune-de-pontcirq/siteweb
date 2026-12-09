@@ -12,6 +12,9 @@ import Carousel from '../components/Carousel.astro';
 import ActualiteCard from '../components/ActualiteCard.astro';
 import AlerteBanner from '../components/AlerteBanner.astro';
 import { getUpcoming } from '../data/actualites';
+import { siteJsonLd } from '../data/mairie';
+
+const jsonLd = JSON.stringify(siteJsonLd(Astro.site!)).replaceAll('<', '\\u003c');
 
 const HOME_UPCOMING_COUNT = 3;
 const upcomingNews = getUpcoming().slice(0, HOME_UPCOMING_COUNT);
@@ -36,6 +39,7 @@ const slides = [
   titleSuffix={false}
   description="Site officiel de la commune de Pontcirq (46150, Lot), près de Cahors : horaires de la mairie, démarches, actualités et événements, associations et vie locale."
 >
+  <script type="application/ld+json" set:html={jsonLd} />
   <section class="hero">
     <h1>Bienvenue à Pontcirq</h1>
     <p class="lead">
