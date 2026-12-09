@@ -39,6 +39,47 @@ export const hours: { day: string; dayOfWeek: string; label: string; opens?: str
 
 export const openingHours = hours.filter((h) => h.label !== CLOSED);
 
+const postalAddress = {
+  '@type': 'PostalAddress',
+  streetAddress: address.street,
+  postalCode: address.postalCode,
+  addressLocality: address.locality,
+  addressRegion: 'Lot',
+  addressCountry: 'FR',
+};
+
+/**
+ * schema.org `WebSite` and `GovernmentOrganization` for the home page (JSON-LD): gives search engines the site
+ * name shown above results (« Mairie de Pontcirq » rather than the domain) and the commune's logo and contact.
+ */
+export function siteJsonLd(site: URL): Record<string, unknown> {
+  const home = new URL('/', site).href;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${home}#website`,
+        name: 'Mairie de Pontcirq',
+        alternateName: ['Commune de Pontcirq', 'Pontcirq'],
+        url: home,
+        inLanguage: 'fr-FR',
+        publisher: { '@id': `${home}#organization` },
+      },
+      {
+        '@type': 'GovernmentOrganization',
+        '@id': `${home}#organization`,
+        name: 'Commune de Pontcirq',
+        url: home,
+        logo: new URL('/images/pontcirq-blason.png', site).href,
+        telephone: phone.href.replace('tel:', ''),
+        email: email.label,
+        address: postalAddress,
+      },
+    ],
+  };
+}
+
 /** schema.org `GovernmentOffice` for /mairie (JSON-LD: address, contact and opening hours for search engines). */
 export function mairieJsonLd(site: URL): Record<string, unknown> {
   return {
@@ -49,14 +90,7 @@ export function mairieJsonLd(site: URL): Record<string, unknown> {
     image: new URL('/images/pontcirq-blason.png', site).href,
     telephone: phone.href.replace('tel:', ''),
     email: email.label,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: address.street,
-      postalCode: address.postalCode,
-      addressLocality: address.locality,
-      addressRegion: 'Lot',
-      addressCountry: 'FR',
-    },
+    address: postalAddress,
     geo: { '@type': 'GeoCoordinates', latitude: address.latitude, longitude: address.longitude },
     openingHoursSpecification: openingHours.map((h) => ({
       '@type': 'OpeningHoursSpecification',
