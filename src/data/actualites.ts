@@ -93,6 +93,55 @@ export function getActualiteImage(actualite: Pick<Actualite, 'image'>): ImageMet
   return actualite.image ? actualiteImages[actualite.image] : undefined;
 }
 
+// UTC offset of Europe/Paris on a given day and time, e.g. `+01:00` in winter, `+02:00` in summer.
+function parisOffset(date: string, time = '12:00'): string {
+  const offset = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Paris', timeZoneName: 'longOffset' })
+    .formatToParts(new Date(`${date}T${time}:00Z`))
+    .find((part) => part.type === 'timeZoneName')!.value;
+  return offset === 'GMT' ? '+00:00' : offset.slice(3);
+}
+
+/**
+ * schema.org `Event` for the event detail page (JSON-LD, used by search engines for event rich results).
+ * `lieu` is « <place> » in Pontcirq, or « <place>, <town> » elsewhere.
+ */
+export function getActualiteJsonLd(
+  actualite: Actualite,
+  { url, imageUrl }: { url: URL; imageUrl?: URL },
+): Record<string, unknown> {
+  const [placeName, town] = actualite.lieu?.match(/^(.*), ([^,]+)$/)?.slice(1) ?? [actualite.lieu, undefined];
+  const locality = town ?? 'Pontcirq';
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: actualite.title,
+    description: actualite.excerpt,
+    url: url.href,
+    startDate: actualite.time
+      ? `${actualite.date}T${actualite.time}:00${parisOffset(actualite.date, actualite.time)}`
+      : actualite.date,
+    ...(actualite.endDate && { endDate: actualite.endDate }),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: placeName ?? locality,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: locality,
+        ...(locality === 'Pontcirq' && { postalCode: '46150' }),
+        addressRegion: 'Lot',
+        addressCountry: 'FR',
+      },
+    },
+    ...(imageUrl && { image: [imageUrl.href] }),
+    // Only listed associations: an event without them is not necessarily organised by the town hall.
+    ...(actualite.associations?.length && {
+      organizer: actualite.associations.map((assoc) => ({ '@type': 'Organization', name: assoc.name })),
+    }),
+  };
+}
+
 export type ActualiteStatus = 'upcoming' | 'ongoing' | 'past';
 
 export const STATUS_LABELS: Record<ActualiteStatus, string> = {
