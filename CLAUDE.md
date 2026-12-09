@@ -13,7 +13,7 @@ Site content is in French; code, comments, commit messages and PR descriptions a
 ## Layout
 
 - `src/content/actualites/`: events/news, one Markdown file each; schema in `src/content.config.ts` (validated at build time)
-- `src/data/actualites.ts`: the logic around events (loading the collection, status, archives, highlights, date/time formatting, image lookup), plus the build-time checks of unique ids, association anchors and images
+- `src/data/actualites.ts`: the logic around events (loading the collection, status, archives, highlights, date/time formatting, image lookup, schema.org `Event` JSON-LD for the detail page), plus the build-time checks of unique ids, association anchors and images
 - `src/data/alertes.ts`: notices shown in a banner at the top of the home page (`AlerteBanner`), e.g. exceptional town-hall closures. Give them `dates` (past ones are hidden, the notice disappears after the last one) or an `until` date, so they expire on their own at the weekly rebuild
 - `src/data/associations.ts`: associations listed on /vie-locale (optional `logo`, imported from `src/assets/vie-locale/logo-<name>.*`, shown next to the name), `associationAnchor(name)` and `LIBRARY_ANCHOR`
 - `src/pages/`: one file per page; `actualites/[id].astro` is the event detail page
@@ -58,7 +58,7 @@ Deuxième paragraphe (une ligne vide entre les paragraphes).
 - `id`: next integer after the current highest id across all files; it is the URL (`/actualites/<id>/`), so never reuse or change one. The build fails on duplicate ids
 - `date` / `endDate`: quoted `"YYYY-MM-DD"` strings (unquoted, YAML turns them into dates and validation fails); `endDate` only for multi-day events and never before `date`
 - `time`: optional quoted start time `"HH:MM"` (24h), shown next to the date as `19h30` / `16h`; omit it for multi-day events with several times
-- `lieu`: optional place, e.g. `Salle communale de Pontcirq`, `Église Saint-Pierre-ès-Liens`, `Place de la halle, Catus`; shown under the date. Keep stating time and place in the body too
+- `lieu`: optional place, e.g. `Salle communale de Pontcirq`, `Église Saint-Pierre-ès-Liens`, `Place de la halle, Catus`; shown under the date. Outside Pontcirq, end it with `, <town>`: the event's JSON-LD takes the town from there and defaults to Pontcirq otherwise. Keep stating time and place in the body too
 - `excerpt`: one sentence for cards; the body is rendered as Markdown, with a blank line between paragraphs. Smart quotes are disabled, so text renders exactly as typed
 - `image`: optional; put the file in `src/assets/actualites/` with a lowercase kebab-case name and set `image` to the file name only (e.g. `image: "mois-du-doc-2026.png"`); rename files the user drops in with spaces or capitals. Formats: jpg, jpeg, png, webp, avif. The build fails if the file is missing. No need to resize or compress it
 - `associations`: optional list of `{ name, anchor }` where `anchor` is `associationAnchor(name)` (`assoc-` + `slugify(name)`) of an entry in `src/data/associations.ts`, or `LIBRARY_ANCHOR` (`assoc-bibliotheque-de-pontcirq`) for the library; the build fails on an unknown anchor. Omit the field when no listed association organises the event

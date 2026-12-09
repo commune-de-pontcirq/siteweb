@@ -3,7 +3,14 @@ import { getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
-import { actualites, getById, getActualiteImage, getActualiteWhen, getStatus } from '../../data/actualites';
+import {
+  actualites,
+  getById,
+  getActualiteImage,
+  getActualiteJsonLd,
+  getActualiteWhen,
+  getStatus,
+} from '../../data/actualites';
 
 export function getStaticPaths() {
   return actualites.map((item) => ({
@@ -30,9 +37,16 @@ const imageMaxWidthRem = image
   ? Math.min(72, Math.ceil((32 * Number(image.attributes.width)) / Number(image.attributes.height)))
   : 72;
 const { Content } = await render(actualite.entry);
+// Same parameters as BaseLayout's og:image, so the build reuses that file.
+const jsonLdImage = source && (await getImage({ src: source, width: 1200, fit: 'inside', format: 'jpg' }));
+const jsonLd = getActualiteJsonLd(actualite, {
+  url: new URL(Astro.url.pathname, Astro.site),
+  imageUrl: jsonLdImage ? new URL(jsonLdImage.src, Astro.site) : undefined,
+});
 ---
 
 <BaseLayout title={actualite.title} description={actualite.excerpt} image={source} type="article">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />
   <a href="/actualites" class="back-link">&larr; Retour aux actualités</a>
 
   <article class="news-detail">
