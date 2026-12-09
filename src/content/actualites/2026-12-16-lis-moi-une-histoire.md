@@ -15,4 +15,4 @@ Le mercredi 16 décembre, de 17h à 17h30, la bibliothèque de Pontcirq (56 rue 
 
 À partir de 3 ans, gratuit.
 
-Photo : Jessica Ruscello / Unsplash.
+Photo : Jessica Ruscello (@jruscello) / Unsplash.
