@@ -79,6 +79,13 @@ const jsonLd = getActualiteJsonLd(actualite, {
     {actualite.lieu && <p class="news-detail-lieu">{actualite.lieu}</p>}
     <h1>{actualite.title}</h1>
     <div class="news-detail-content"><Content /></div>
+    {!isPast && (
+      <p class="news-detail-calendar">
+        <a class="btn" href={`/actualites/${actualite.id}.ics`}>
+          <span aria-hidden="true">📅</span> Ajouter à mon agenda
+        </a>
+      </p>
+    )}
     {actualite.associations && actualite.associations.length > 0 && (
       <p class="news-detail-assoc">
         Organisé par
@@ -186,6 +193,10 @@ const jsonLd = getActualiteJsonLd(actualite, {
   .news-detail-content :global(ol) {
     margin: 0 0 1rem;
     padding-left: 1.5rem;
+  }
+
+  .news-detail-calendar {
+    margin: 1.5rem 0 0;
   }
 
   .news-detail-assoc {

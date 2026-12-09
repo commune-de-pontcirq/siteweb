@@ -16,6 +16,8 @@ const actualites = defineCollection({
       endDate: isoDate.optional(),
       /** Start time, `HH:MM` (24h). Omit for multi-day events with several times. */
       time: z.string().regex(/^\d{2}:\d{2}$/, 'Expected a HH:MM time').optional(),
+      /** End time, `HH:MM` (24h), on `endDate` if set, else on `date`. Needs `time`. */
+      endTime: z.string().regex(/^\d{2}:\d{2}$/, 'Expected a HH:MM time').optional(),
       /** Place of the event, e.g. « Salle communale de Pontcirq ». */
       lieu: z.string().min(1).optional(),
       title: z.string().min(1),
@@ -39,6 +41,11 @@ const actualites = defineCollection({
     .refine((a) => !a.endDate || a.endDate >= a.date, {
       message: 'endDate must be on or after date',
       path: ['endDate'],
+    })
+    .refine((a) => !a.endTime || a.time, { message: 'endTime needs a time', path: ['endTime'] })
+    .refine((a) => !a.endTime || !a.time || a.endDate || a.endTime > a.time, {
+      message: 'endTime must be after time',
+      path: ['endTime'],
     }),
 });
 

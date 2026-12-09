@@ -2,6 +2,7 @@
 id: 16
 date: "2026-12-06"
 time: "15:00"
+endTime: "17:00"
 lieu: "Salle communale de Pontcirq"
 title: "Noël de la bibliothèque"
 excerpt: "Ateliers créatifs de Noël, contes et goûter à la salle communale, le dimanche 6 décembre de 15h à 17h."
