@@ -2,7 +2,9 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import carte from '../assets/mairie/carte-pontcirq.png';
-import { address, phone, email, hours, CLOSED } from '../data/mairie';
+import { address, phone, email, hours, CLOSED, mairieJsonLd } from '../data/mairie';
+
+const jsonLd = JSON.stringify(mairieJsonLd(Astro.site!)).replaceAll('<', '\\u003c');
 
 const elus = [{ role: 'Maire', name: 'Thierry Chatain' }];
 
@@ -110,6 +112,7 @@ const demarches = [
 ---
 
 <BaseLayout title="La Mairie" description="Horaires, contact et élus de la mairie de Pontcirq (46150).">
+  <script type="application/ld+json" set:html={jsonLd} />
   <h1>La Mairie de Pontcirq</h1>
 
   <section class="grid">
