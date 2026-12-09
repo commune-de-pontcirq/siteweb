@@ -13,6 +13,8 @@ interface Props {
   /** Social preview image (an image from src/assets), resized for og:image at build time */
   image?: ImageMetadata;
   type?: 'website' | 'article';
+  /** Append « · Pontcirq » to the <title> (off for the home page, whose title already names the commune) */
+  titleSuffix?: boolean;
 }
 
 const {
@@ -20,6 +22,7 @@ const {
   description = "Site officiel de la commune de Pontcirq (46150), dans le Lot.",
   image = defaultImage,
   type = 'website',
+  titleSuffix = true,
 } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 // 1200px wide JPEG for link previews; `fit` makes sharp skip upscaling sources narrower than that.
@@ -44,7 +47,7 @@ const imageUrl = new URL(ogImage.src, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="/images/pontcirq-blason.png" />
     <link rel="alternate" type="application/rss+xml" title="Actualités de Pontcirq" href="/rss.xml" />
-    <title>{title} · Pontcirq</title>
+    <title>{titleSuffix ? `${title} · Pontcirq` : title}</title>
     <script>
       import 'htmx.org';
     </script>
