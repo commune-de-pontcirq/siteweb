@@ -4,6 +4,14 @@ import bibliotheque from '../assets/vie-locale/bibliotheque.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { associations, associationAnchor, LIBRARY_ANCHOR } from '../data/associations';
 import AssosCallout from '../components/AssosCallout.astro';
+import { formatAlerteDate } from '../data/alertes';
+
+// Exceptional library closures ("YYYY-MM-DD"); past dates are hidden at build time,
+// and the notice disappears after the last one.
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+const libraryClosures = ['2026-12-26', '2027-01-02']
+  .filter((d) => d >= today)
+  .map((d) => (d.slice(0, 4) === today.slice(0, 4) ? formatAlerteDate(d) : `${formatAlerteDate(d)} ${d.slice(0, 4)}`));
 
 const ecoles = [
   {
@@ -151,6 +159,12 @@ const marches = [
           <a href="geo:0,0?q=56+Rue+de+l%27%C3%A9glise%2C+46150+Pontcirq">56 Rue de l'église, 46150 Pontcirq</a>
         </p>
         <p>Mercredi : 16h30 &ndash; 18h<br />Samedi : 10h30 &ndash; 12h30</p>
+        {libraryClosures.length > 0 && (
+          <p class="library-closure">
+            <strong>Fermeture exceptionnelle :</strong> {libraryClosures.join(' et ')}.<br />
+            Joyeuses fêtes !
+          </p>
+        )}
         <p><a href="mailto:bibliotheque.pontcirq@gmail.com">bibliotheque.pontcirq@gmail.com</a></p>
         <p>
           <a href="https://www.facebook.com/bibliothequepontcirq/" target="_blank" rel="noopener">
@@ -447,6 +461,13 @@ const marches = [
 
   .library-card p {
     color: var(--color-text-muted);
+  }
+
+  .library-card .library-closure {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent-light);
+    color: var(--color-text);
   }
 
   @media (max-width: 640px) {
