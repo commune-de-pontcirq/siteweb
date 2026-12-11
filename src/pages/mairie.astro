@@ -223,7 +223,7 @@ const demarches = [
 
   <section id="grand-pass">
     <h2>Carte Grand Pass</h2>
-    <div class="card grand-pass-card">
+    <div class="card pass-card">
       <p>
         Gratuite et nominative, la carte Grand Pass du Grand Cahors est proposée à tous les habitants de
         l'agglomération, donc aux Pontcirquois. Elle donne accès à des tarifs préférentiels :
@@ -251,6 +251,46 @@ const demarches = [
       <p>
         <a href="https://cahorsagglo.fr/ma-carte-grand-pass" target="_blank" rel="noopener">
           Tous les avantages sur le site du Grand Cahors &rarr;
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section id="pass-decheterie">
+    <h2>Pass déchèterie</h2>
+    <div class="card pass-card">
+      <p>
+        Depuis avril 2025, il faut présenter son pass (sur téléphone ou imprimé) à l'entrée des 29 déchèteries du
+        SYDED du Lot. Gratuit, il est réservé aux habitants du territoire et aux professionnels déclarés. Le
+        fonctionnement des déchèteries, déjà financé par la taxe d'enlèvement des ordures ménagères, ne change pas.
+      </p>
+      <h3>Comment l'obtenir</h3>
+      <p>
+        Faites la demande en ligne sur le site Mon Pass Déchets, avec vos coordonnées et un justificatif de domicile
+        de moins de trois mois (facture d'eau, d'électricité, de gaz, de téléphone ou d'internet, quittance de loyer
+        ou attestation d'assurance habitation), en PDF ou en image de 3 Mo maximum. Une demande complète est traitée
+        en 3 jours en moyenne : inutile de la renouveler en attendant.
+      </p>
+      <ul>
+        <li>
+          Sans accès à internet : appelez le SYDED au <a href="tel:+33565216163">05 65 21 61 63</a> pour une
+          inscription par courrier (délai plus long).
+        </li>
+        <li>
+          Une question sur votre inscription : <a href="mailto:monpassdechets@syded-lot.fr">monpassdechets@syded-lot.fr</a>.
+        </li>
+        <li>
+          Les professionnels, entreprises, associations et collectivités s'inscrivent aussi en ligne.
+        </li>
+      </ul>
+      <p>
+        <a href="https://monpassdechets.syded-lot.fr/" target="_blank" rel="noopener">
+          Demander mon pass en ligne &rarr;
+        </a>
+      </p>
+      <p>
+        <a href="https://www.syded-lot.fr/dechets/bien-jeter/ma-decheterie" target="_blank" rel="noopener">
+          Horaires et consignes des déchèteries &rarr;
         </a>
       </p>
     </div>
@@ -432,34 +472,34 @@ const demarches = [
     font-size: 0.85rem;
   }
 
-  .grand-pass-card {
+  .pass-card {
     margin: 1.5rem 0 2.5rem;
     max-width: 48rem;
   }
 
-  .grand-pass-card p,
-  .grand-pass-card li {
+  .pass-card p,
+  .pass-card li {
     color: var(--color-text-muted);
   }
 
-  .grand-pass-card p:first-child {
+  .pass-card p:first-child {
     margin-top: 0;
   }
 
-  .grand-pass-card p:last-child {
+  .pass-card p:last-child {
     margin-bottom: 0;
   }
 
-  .grand-pass-card h3 {
+  .pass-card h3 {
     margin: 1.25rem 0 0.5rem;
     font-size: 1.05rem;
   }
 
-  .grand-pass-card li {
+  .pass-card li {
     margin-bottom: 0.3rem;
   }
 
-  .grand-pass-card a {
+  .pass-card a {
     font-weight: 600;
   }
 
