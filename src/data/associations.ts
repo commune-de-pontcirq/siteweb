@@ -25,7 +25,7 @@ export const associations: Association[] = [
     contact: '3lp.ape@gmail.com',
   },
   {
-    name: 'Association de Sauvegarde du Patrimoine',
+    name: 'Association pour la rénovation et la protection du patrimoine de Pontcirq',
     desc: 'Préservation et valorisation du patrimoine communal.',
     contact: '',
   },
