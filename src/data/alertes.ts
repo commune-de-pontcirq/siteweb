@@ -20,10 +20,8 @@ export interface Alerte {
 export const alertes: Alerte[] = [
   {
     title: 'Fermeture exceptionnelle de la mairie',
-    dates: ['2026-11-24', '2026-12-01', '2026-12-15', '2026-12-18'],
-    paragraphs: ['Le secrétariat de mairie sera exceptionnellement fermé :'],
-    phone: { intro: "En cas d'urgence, contactez M. le maire au", label: '06 72 02 85 18', href: 'tel:+33672028518' },
-    closing: 'Merci de votre compréhension.',
+    until: '2026-12-18',
+    paragraphs: ['Le secrétariat de mairie sera exceptionnellement fermé ce vendredi 18 décembre.'],
   },
 ];
 
