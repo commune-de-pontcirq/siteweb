@@ -7,7 +7,7 @@ const alertes = getActiveAlertes();
 {alertes.map((alerte, i) => (
   <aside class:list={['alerte', { festive: alerte.festive }]} aria-labelledby={`alerte-${i}`}>
     <h2 id={`alerte-${i}`}>
-      <span class="alerte-icon" aria-hidden="true">{alerte.festive ? '★' : '!'}</span>
+      <span class="alerte-icon" aria-hidden="true">{alerte.festive ? '🎅' : '!'}</span>
       {alerte.title}
     </h2>
     {alerte.paragraphs.map((p) => <p>{p}</p>)}
@@ -43,7 +43,8 @@ const alertes = getActiveAlertes();
   }
 
   .alerte.festive .alerte-icon {
-    background: var(--color-primary);
+    background: none;
+    font-size: 1.5rem;
   }
 
   .alerte h2 {
