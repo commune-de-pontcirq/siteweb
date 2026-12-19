@@ -5,7 +5,7 @@
 
 export interface Alerte {
   title: string;
-  /** Friendly message (season's greetings…): green with a star instead of the warning style. */
+  /** Friendly message (season's greetings…): green with a Santa emoji instead of the warning style. */
   festive?: boolean;
   /** Quoted "YYYY-MM-DD" dates listed in the notice; past ones are hidden. */
   dates?: string[];
