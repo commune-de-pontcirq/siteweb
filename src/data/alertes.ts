@@ -17,15 +17,7 @@ export interface Alerte {
   closing?: string;
 }
 
-export const alertes: Alerte[] = [
-  {
-    title: 'Fermeture exceptionnelle de la mairie',
-    until: '2026-12-18',
-    paragraphs: ['Le secrétariat de mairie sera exceptionnellement fermé ce vendredi 18 décembre.'],
-    phone: { intro: "En cas d'urgence, contactez M. le maire au", label: '06 72 02 85 18', href: 'tel:+33672028518' },
-    closing: 'Merci de votre compréhension.',
-  },
-];
+export const alertes: Alerte[] = [];
 
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
 
