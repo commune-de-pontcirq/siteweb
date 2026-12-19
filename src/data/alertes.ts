@@ -5,6 +5,8 @@
 
 export interface Alerte {
   title: string;
+  /** Friendly message (season's greetings…): green with a star instead of the warning style. */
+  festive?: boolean;
   /** Quoted "YYYY-MM-DD" dates listed in the notice; past ones are hidden. */
   dates?: string[];
   /** Last day to show a notice without `dates` ("YYYY-MM-DD"). */
@@ -17,7 +19,14 @@ export interface Alerte {
   closing?: string;
 }
 
-export const alertes: Alerte[] = [];
+export const alertes: Alerte[] = [
+  {
+    title: 'Joyeuses fêtes !',
+    festive: true,
+    until: '2027-01-03',
+    paragraphs: ["Le maire et l'équipe municipale vous souhaitent de joyeuses fêtes de fin d'année."],
+  },
+];
 
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
 
